@@ -2,26 +2,95 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #faf6f1;
+  color: #1a2332;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Scroll-triggered animations */
+@keyframes revealUp {
+  0% { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.day-card {
+  opacity: 0;
+  animation: revealUp 0.7s ease-out forwards;
+}
+
+.day-card:nth-child(1) { animation-delay: 0.05s; }
+.day-card:nth-child(2) { animation-delay: 0.1s; }
+.day-card:nth-child(3) { animation-delay: 0.15s; }
+.day-card:nth-child(4) { animation-delay: 0.2s; }
+.day-card:nth-child(5) { animation-delay: 0.25s; }
+.day-card:nth-child(6) { animation-delay: 0.3s; }
+.day-card:nth-child(7) { animation-delay: 0.35s; }
+
+/* Grain overlay */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Timeline connector */
+.timeline-line {
+  position: absolute;
+  left: 28px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #2a9d8f, #d4a853, #c4704b);
+  opacity: 0.3;
+}
+
+@media (min-width: 768px) {
+  .timeline-line {
+    left: 50%;
+    transform: translateX(-50%);
   }
+}
+
+/* Activity type badges */
+.badge-food { background-color: #c4704b20; color: #c4704b; border: 1px solid #c4704b40; }
+.badge-nature { background-color: #2a9d8f20; color: #2a9d8f; border: 1px solid #2a9d8f40; }
+.badge-culture { background-color: #d4a85320; color: #9a7a30; border: 1px solid #d4a85340; }
+.badge-adventure { background-color: #1a233215; color: #1a2332; border: 1px solid #1a233230; }
+
+/* Birthday sparkle */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.birthday-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Hero parallax-like depth */
+.hero-bg {
+  background: linear-gradient(
+    135deg,
+    #1a2332 0%,
+    #2a3544 30%,
+    #2a9d8f 60%,
+    #c4704b 85%,
+    #d4a853 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
